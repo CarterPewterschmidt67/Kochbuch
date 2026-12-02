@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kochbuch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f9f4">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Kochbuch</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: freundlich, hell, aufgeräumt – eine sonnige Küche am Morgen
+   IDEA: ein Kräuterbeet-Karteikasten: Rezeptkarten mit farbigen Reitern je Kategorie
+   PICTURE: die Rezeptliste selbst, jede Karte mit Titelfoto oder Kachel in der Farbe ihrer Kategorie
+   COLOUR and TYPE: helles Salbeiweiß, Salbeigrün als Akzent, Pastellreiter; Nunito (rund, warm)
+   LAYOUT: eine Spalte bis 680px, große Tippflächen, Plus-Knopf in Daumennähe */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f9f4,#121814);--card:light-dark(#ffffff,#1b231d);--line:light-dark(#e0e9df,#2a352d);
+--ink:light-dark(#26352c,#e9f1eb);--mute:light-dark(#6b7b70,#9caea1);
+--acc:light-dark(#4f9a67,#7cc493);--accDeep:light-dark(#2f6f45,#a6dcb7);--soft:light-dark(#e1f1e5,#1f3627)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,ui-rounded,system-ui,-apple-system,sans-serif;overflow-x:clip;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:680px;margin:0 auto;padding:16px 20px 128px}
+h1{font-size:clamp(32px,8.5vw,42px);font-weight:800;line-height:1.08;margin:8px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:21px;font-weight:800;margin:30px 0 8px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.ghost{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--accDeep);font-weight:700}
+.count{color:var(--mute);font-size:15px}
+.search{width:100%;margin:12px 0 2px;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;margin:0 -20px;padding-inline:20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:38px;font-size:15px;font-weight:600;white-space:nowrap}
+.chip small{color:var(--mute);font-weight:600;margin-left:4px}
+.chip.zero{opacity:.55}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--accDeep)}
+.chip[aria-pressed=true] small{color:var(--accDeep)}
+.list{display:grid;gap:10px;margin-top:12px}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 14px 10px 10px}
+.thumb{flex:none;width:68px;height:68px;border-radius:15px;object-fit:cover;display:grid;place-items:center;
+ font-weight:800;font-size:30px;line-height:1;color:var(--h);background:color-mix(in srgb,var(--h) 18%,var(--card))}
+.item b{display:block;font-weight:700;font-size:18px;line-height:1.3}
+.item small{color:var(--mute);font-size:14px}
+.empty{text-align:center;padding:64px 16px;color:var(--mute)}
+.empty b{display:block;font-size:24px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:46px;font-weight:700;background:var(--acc);color:#fff}
+.btn.soft{background:var(--soft);color:var(--accDeep)}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--line)}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;
+ border:0;background:var(--acc);color:#fff;font-size:34px;font-weight:600;line-height:1;box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 40%,transparent)}
+.foot{color:var(--mute);font-size:14px;text-align:center;margin-top:32px;display:grid;gap:6px;justify-items:center}
+.foot .links{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.foot button,.foot label{background:none;border:0;color:var(--accDeep);font-weight:700;padding:8px 10px;min-height:40px;cursor:pointer}
+.gal-wrap{position:relative;margin:6px 0 12px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;display:block;background:var(--soft)}
+.dots{display:flex;gap:6px;justify-content:center;padding-top:10px}
+.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line)}
+.dots button[aria-current=true]{background:var(--acc)}
+.meta{color:var(--mute);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.tag{font-size:14px;font-weight:700;padding:3px 11px;border-radius:999px;color:var(--h);background:color-mix(in srgb,var(--h) 16%,var(--card))}
+.por{display:inline-flex;align-items:center;gap:4px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.por button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--accDeep);font-size:22px;font-weight:700}
+.por span{padding:0 10px;font-weight:700;font-variant-numeric:tabular-nums}
+.ing{list-style:none;margin:0;padding:0}
+.ing li button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;min-height:46px}
+.ing .q{flex:none;min-width:4.6em;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accDeep)}
+.ing .done,.ing .done .q{color:var(--mute);text-decoration:line-through}
+.ing .sub{font-weight:800;padding:18px 0 4px;color:var(--mute);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;padding:11px 0;cursor:pointer}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accDeep);font-weight:800;font-size:15px}
+.steps li.done{color:var(--mute)}.steps li.done::before{background:var(--acc);color:#fff;content:"✓"}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;white-space:pre-wrap}
+form .lbl{display:block;font-weight:700;font-size:15px;margin:20px 0 7px}
+form .lbl small{color:var(--mute);font-weight:600}
+form input:not([type=file]),form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px}
+form textarea{min-height:140px;resize:vertical;line-height:1.5}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.err{color:#c2412f;font-size:14px;font-weight:700;margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .x{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;border:0;background:rgb(0 0 0/.55);color:#fff;font-size:17px;line-height:1}
+.ph .cover{position:absolute;left:5px;bottom:5px;font-size:12px;font-weight:800;background:var(--acc);color:#fff;padding:2px 8px;border-radius:999px}
+.ph.add{display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--acc) 50%,var(--line));background:none;color:var(--accDeep);font-weight:800;cursor:pointer;text-align:center;font-size:14px}
+.ph.add span{font-size:28px;display:block;line-height:1}
+.help{color:var(--mute);font-size:14px;margin:8px 0 0}
+.actions{display:flex;gap:10px;justify-content:space-between;margin-top:30px;flex-wrap:wrap}
+.dlg{position:fixed;inset:0;background:rgb(20 30 24/.35);display:grid;place-items:center;padding:20px;z-index:9}
+.box{background:var(--card);border-radius:22px;padding:22px;max-width:340px;width:100%}
+.box p{margin:0 0 18px;font-weight:600}
+.box div{display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);
+ padding:10px 18px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.view{animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"><p class="empty">Rezepte werden geladen …</p></main>
+<button class="fab" id="add" aria-label="Neues Rezept" hidden>+</button>
+<div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-modal="true"><p id="dlgText"></p><div><button class="btn line" id="dlgNo">Abbrechen</button><button class="btn" id="dlgYes">OK</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const coll=new Intl.Collator('de').compare;
+const CATS=['Frühstück','Hauptgerichte','Vorspeisen','Salate','Beilagen','Snacks','Saucen','Süß/Dessert','Getränke','Backen','Gutzle'];
+const HUES=['#d39a1c','#4f9a67','#3f8fbf','#5aa64a','#8b7a3e','#c4874a','#c0564b','#d0628a','#3aa3a0','#b0743a','#8a6cc4'];
+const catHue=c=>HUES[Math.max(0,CATS.indexOf(c))];
+const catsOf=r=>Array.isArray(r.cats)?r.cats.filter(c=>CATS.includes(c)):(CATS.includes(r.cat)?[r.cat]:[]);
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const MAXPH=8;
+let store=null,mode='',ready=false,recipes=[],view='list',cur=null,por=null,checked=new Set(),done=new Set(),filter='',query='',wake=null,loadNote='',listY=0;
+let fCats=new Set(),fPhotos=[],downloads=null;const pcache=new Map();
+
+/* ---------- Speicher: Claude-Konto (online) oder dieses Gerät (offline) ---------- */
+function cloudStore(db,uid){
+  const col=db.collection('data/users/'+uid),ph=rid=>col.doc(rid).collection('photos');
+  return {
+    listen(next,fail){return col.onSnapshot(s=>next(s.docs.map(d=>({...d.data(),id:d.id})),s.metadata.fromCache),fail)},
+    async put(r){const {id,...b}=r;await col.doc(id).set(b)},
+    async del(r){for(const p of r.photoIds||[])await ph(r.id).doc(p).delete().catch(()=>{});await col.doc(r.id).delete()},
+    async getPhoto(rid,pid){const s=await ph(rid).doc(pid).get();return s.exists?s.data().data:null},
+    putPhoto:(rid,pid,data)=>ph(rid).doc(pid).set({data}),
+    delPhoto:(rid,pid)=>ph(rid).doc(pid).delete()
+  };
+}
+function openIdb(){return new Promise((ok,no)=>{const q=indexedDB.open('kochbuch',1);
+  q.onupgradeneeded=()=>{q.result.createObjectStore('recipes',{keyPath:'id'});q.result.createObjectStore('photos')};
+  q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+function localStore(d){
+  const tx=(st,m,fn)=>new Promise((ok,no)=>{const t=d.transaction(st,m),r=fn(t.objectStore(st));let out;if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>ok(out);t.onerror=t.onabort=()=>no(t.error)});
+  let cb=null;const emit=async()=>{if(cb)cb(await tx('recipes','readonly',s=>s.getAll()),false)};
+  return {
+    listen(next){cb=next;emit();return()=>{cb=null}},
+    async put(r){await tx('recipes','readwrite',s=>s.put(r));emit()},
+    async del(r){await tx('photos','readwrite',s=>{for(const p of r.photoIds||[])s.delete(r.id+'/'+p)});await tx('recipes','readwrite',s=>s.delete(r.id));emit()},
+    getPhoto:(rid,pid)=>tx('photos','readonly',s=>s.get(rid+'/'+pid)),
+    putPhoto:(rid,pid,data)=>tx('photos','readwrite',s=>s.put(data,rid+'/'+pid)),
+    delPhoto:(rid,pid)=>tx('photos','readwrite',s=>s.delete(rid+'/'+pid))
+  };
+}
+function memoryStore(){const R=new Map(),P=new Map();let cb=null;const emit=()=>cb&&cb([...R.values()],false);
+  return {listen(n){cb=n;emit();return()=>{}},async put(r){R.set(r.id,r);emit()},async del(r){R.delete(r.id);emit()},
+    async getPhoto(a,b){return P.get(a+'/'+b)},async putPhoto(a,b,d){P.set(a+'/'+b,d)},async delPhoto(a,b){P.delete(a+'/'+b)}}}
+
+async function init(){
+  for(let i=0;i<20&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+  let db=null,uid=null;
+  if(window.claude&&window.claude.use){
+    try{const [d,u,dl]=await Promise.all(['db','user','downloads'].map(n=>window.claude.use(n)));db=d;downloads=dl;uid=u?await u.id():null}catch(e){}
+  }
+  if(db&&uid){mode='cloud';store=cloudStore(db,uid)}
+  else{
+    mode='local';
+    try{store=localStore(await openIdb());navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}
+    catch(e){store=memoryStore();loadNote='Dieser Browser erlaubt kein Speichern – Rezepte gehen beim Schließen verloren.'}
+    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+  const t=setTimeout(()=>{if(!ready){loadNote='Deine Rezepte sind gerade nicht erreichbar. Prüfe die Internetverbindung.';render()}},10000);
+  store.listen((list,fromCache)=>{
+    if(!fromCache){clearTimeout(t);if(mode==='cloud')loadNote=''}
+    recipes=list;ready=true;$('#add').hidden=view!=='list';
+    if(view!=='edit')render();
+  },()=>{clearTimeout(t);loadNote='Deine Rezepte konnten nicht geladen werden.';render()});
+}
+
+/* ---------- Mengen umrechnen ---------- */
+const FR={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3};
+const num=s=>{s=s.replace(',','.').replace(/\s/g,'');if(FR[s]!=null)return FR[s];if(s.includes('/')){const[a,b]=s.split('/');return a/b}return +s};
+function fmt(x){
+  if(x>=10)return String(Math.round(x));
+  const q=Math.round(x*4)/4;if(q===0)return x.toFixed(2).replace('.',',');
+  const w=Math.floor(q);return (w?w:'')+{0:'',.25:'¼',.5:'½',.75:'¾'}[q-w];
+}
+const RX=/^(\d+[.,]\d+|\d+\s*\/\s*\d+|\d+|[½¼¾⅓⅔])(?:\s*[-–]\s*(\d+[.,]\d+|\d+))?(.*)$/;
+function split(line,f){
+  const m=line.match(RX);if(!m)return {q:'',rest:line};
+  if(f===1)return {q:(m[1]+(m[2]?'–'+m[2]:'')).trim(),rest:m[3].trim()};
+  return {q:fmt(num(m[1])*f)+(m[2]?'–'+fmt(num(m[2])*f):''),rest:m[3].trim()};
+}
+
+/* ---------- Fotos ---------- */
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+function toJpeg(img,max,limit){
+  let w=img.naturalWidth,h=img.naturalHeight;const m=max/Math.max(w,h);if(m<1){w=Math.round(w*m);h=Math.round(h*m)}
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+  let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>limit&&q>.35){q-=.08;d=c.toDataURL('image/jpeg',q)}return d;
+}
+async function shrink(file){const u=URL.createObjectURL(file);try{return toJpeg(await loadImg(u),1400,200000)}finally{URL.revokeObjectURL(u)}}
+async function makeThumb(data){return toJpeg(await loadImg(data),360,30000)}
+async function loadPhotos(r){
+  const key=r.id+':'+(r.updated||0);if(pcache.has(key))return pcache.get(key);
+  const out=[];if(r.photo&&!r.photoIds)out.push({id:'legacy',data:r.photo});
+  for(const id of r.photoIds||[]){try{const d=await store.getPhoto(r.id,id);if(d)out.push({id,data:d})}catch(e){}}
+  pcache.set(key,out);return out;
+}
+
+/* ---------- Übersicht ---------- */
+const cover=r=>r.thumb||r.photo;
+const thumb=r=>cover(r)?`<img class="thumb" src="${esc(cover(r))}" alt="">`:`<span class="thumb" style="--h:${catHue(catsOf(r)[0])}" aria-hidden="true">${esc((r.title||'?').trim().charAt(0).toUpperCase())}</span>`;
+function filtered(){
+  const q=query.toLowerCase().trim();
+  return recipes.filter(r=>(!filter||catsOf(r).includes(filter))&&(!q||[r.title,...catsOf(r),...(r.ing||[])].join(' ').toLowerCase().includes(q))).sort((a,b)=>coll(a.title,b.title));
+}
+function results(){
+  const list=filtered();
+  return list.length?`<div class="list">${list.map(r=>`<button class="item" data-id="${esc(r.id)}">${thumb(r)}<span><b>${esc(r.title)}</b><small>${esc([catsOf(r).join(' · '),r.time].filter(Boolean).join('  ·  '))}</small></span></button>`).join('')}</div>`
+    :`<p class="empty">${query?`Nichts gefunden für „${esc(query)}“${filter?` in ${esc(filter)}`:''}.`:`Noch keine Rezepte in ${esc(filter)}.`}</p>`;
+}
+function render(){
+  if(view!=='detail')releaseWake();
+  if(view==='detail'){const r=recipes.find(x=>x.id===cur);if(r)return renderDetail(r);view='list'}
+  if(view==='edit')return;
+  $('#add').hidden=!ready;
+  if(!ready){app.innerHTML=`<p class="empty">${esc(loadNote||'Rezepte werden geladen …')}</p>`;return}
+  const n=Object.fromEntries(CATS.map(c=>[c,0]));recipes.forEach(r=>catsOf(r).forEach(c=>n[c]++));
+  const where=mode==='cloud'?'In deinem Claude-Konto gespeichert – nur für dich sichtbar.':'Auf diesem Gerät gespeichert – funktioniert auch offline.';
+  app.innerHTML=`<div class="view">
+   <div class="top"><h1>Kochbuch</h1><span class="count">${recipes.length?recipes.length+(recipes.length===1?' Rezept':' Rezepte'):''}</span></div>
+   ${loadNote?`<p class="meta">${esc(loadNote)}</p>`:''}
+   ${recipes.length?`<input class="search" id="q" type="search" placeholder="Rezept oder Zutat suchen" value="${esc(query)}" autocomplete="off" enterkeyhint="search">
+   <div class="chips" role="toolbar" aria-label="Nach Kategorie filtern"><button class="chip" data-cat="" aria-pressed="${!filter}">Alle</button>${CATS.map(c=>`<button class="chip${n[c]?'':' zero'}" data-cat="${esc(c)}" aria-pressed="${filter===c}">${esc(c)}<small>${n[c]}</small></button>`).join('')}</div>
+   <div id="results">${results()}</div>`
+   :`<div class="empty"><b>Noch keine Rezepte</b>Tippe unten rechts auf <strong>+</strong>, um dein erstes Rezept anzulegen.</div>`}
+   <div class="foot"><span>${where}</span><span class="links">${recipes.length&&(mode==='local'||downloads)?'<button id="export">Backup speichern</button>':''}<label>Backup laden<input type="file" id="import" accept=".json,application/json" hidden></label></span></div>
+  </div>`;
+  const sel=app.querySelector('.chip[aria-pressed=true]');if(sel&&filter)sel.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+/* ---------- Rezept ---------- */
+function gallery(ph){
+  if(!ph.length)return '';
+  return `<div class="gal" id="gal">${ph.map((p,i)=>`<img src="${esc(p.data)}" alt="Foto ${i+1}">`).join('')}</div>${ph.length>1?`<div class="dots">${ph.map((p,i)=>`<button data-dot="${i}" aria-label="Foto ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`:''}`;
+}
+function renderDetail(r){
+  $('#add').hidden=true;
+  const f=por&&r.portions?por/r.portions:1,cats=catsOf(r);
+  const key=r.id+':'+(r.updated||0),ph=pcache.get(key);
+  const ing=(r.ing||[]).map((l,i)=>{
+    if(/:$/.test(l))return `<li class="sub">${esc(l.slice(0,-1))}</li>`;
+    const s=split(l,f);return `<li><button data-ing="${i}" class="${checked.has(i)?'done':''}"><span class="q">${esc(s.q)}</span><span>${esc(s.rest)}</span></button></li>`;
+  }).join('');
+  app.innerHTML=`<div class="view">
+   <div class="top"><button class="ghost" id="back">‹ Rezepte</button><button class="ghost" id="edit">Bearbeiten</button></div>
+   <div class="gal-wrap" id="galBox">${ph?gallery(ph):cover(r)?gallery([{data:cover(r)}]):''}</div>
+   <h1>${esc(r.title)}</h1>
+   ${r.time?`<p class="meta">${esc(r.time)}</p>`:''}
+   ${cats.length?`<div class="tags">${cats.map(c=>`<span class="tag" style="--h:${catHue(c)}">${esc(c)}</span>`).join('')}</div>`:''}
+   ${r.portions?`<div class="por"><button id="minus" aria-label="Weniger Portionen">−</button><span>${por} ${por===1?'Portion':'Portionen'}</span><button id="plus" aria-label="Mehr Portionen">+</button></div>`:''}
+   ${ing?`<h2>Zutaten</h2><ul class="ing">${ing}</ul>`:''}
+   ${(r.steps||[]).length?`<h2>Zubereitung</h2><ol class="steps">${r.steps.map((s,i)=>`<li data-step="${i}" class="${done.has(i)?'done':''}">${esc(s)}</li>`).join('')}</ol>`:''}
+   ${r.notes?`<h2>Notizen</h2><div class="notes">${esc(r.notes)}</div>`:''}
+   ${mode==='local'&&'wakeLock' in navigator?`<div class="foot"><button class="btn soft" id="wake">${wake?'Bildschirm darf wieder ausgehen':'Bildschirm beim Kochen anlassen'}</button></div>`:''}
+  </div>`;
+  bindGallery();
+  if(!ph&&((r.photoIds||[]).length||r.photo))loadPhotos(r).then(p=>{if(view==='detail'&&cur===r.id&&$('#galBox')){$('#galBox').innerHTML=gallery(p);bindGallery()}});
+}
+function bindGallery(){
+  const g=$('#gal');if(!g)return;
+  g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('[data-dot]').forEach(d=>d.setAttribute('aria-current',+d.dataset.dot===i))},{passive:true});
+}
+
+/* ---------- Bearbeiten ---------- */
+async function renderEdit(r){
+  view='edit';$('#add').hidden=true;releaseWake();
+  fCats=new Set(r?catsOf(r):(filter?[filter]:[]));fPhotos=[];
+  app.innerHTML=`<form class="view" id="form" novalidate>
+   <div class="top"><button type="button" class="ghost" id="cancel">Abbrechen</button><button class="ghost" type="submit">Sichern</button></div>
+   <h1>${r?'Rezept bearbeiten':'Neues Rezept'}</h1>
+   <label class="lbl" for="f-title">Titel</label><input id="f-title" value="${esc(r?.title)}" placeholder="z. B. Omas Apfelkuchen">
+   <span class="lbl" id="catLbl">Kategorie <small>– mindestens eine, gern auch mehrere</small></span>
+   <div class="pick" role="group" aria-labelledby="catLbl">${CATS.map(c=>`<button type="button" class="chip" data-pick="${esc(c)}" aria-pressed="${fCats.has(c)}">${esc(c)}</button>`).join('')}</div>
+   <p class="err" id="catErr" hidden>Bitte wähle mindestens eine Kategorie.</p>
+   <div class="two"><div><label class="lbl" for="f-por">Portionen</label><input id="f-por" type="number" inputmode="numeric" min="1" value="${esc(r?.portions)}" placeholder="4"></div>
+   <div><label class="lbl" for="f-time">Zeit</label><input id="f-time" value="${esc(r?.time)}" placeholder="45 Min."></div></div>
+   <span class="lbl">Fotos <small>– bis zu ${MAXPH}</small></span><div class="photos" id="photoBox"></div>
+   <p class="help">Das erste Foto ist das Titelbild. Tippe ein anderes Foto an, um es nach vorne zu holen.</p>
+   <label class="lbl" for="f-ing">Zutaten <small>– eine pro Zeile, Menge vorne</small></label><textarea id="f-ing" placeholder="250 g Mehl&#10;3 Eier&#10;Für den Guss:&#10;100 g Puderzucker">${esc((r?.ing||[]).join('\n'))}</textarea>
+   <label class="lbl" for="f-steps">Zubereitung <small>– ein Schritt pro Zeile</small></label><textarea id="f-steps" placeholder="Ofen auf 180 °C vorheizen.&#10;Butter und Zucker cremig rühren.">${esc((r?.steps||[]).join('\n'))}</textarea>
+   <label class="lbl" for="f-notes">Notizen</label><textarea id="f-notes" style="min-height:90px">${esc(r?.notes)}</textarea>
+   <div class="actions">${r?'<button type="button" class="btn line" id="del">Löschen</button>':'<span></span>'}<button class="btn" type="submit">Sichern</button></div>
+  </form>`;
+  window.scrollTo(0,0);drawPhotos();
+  const orig=r?(r.photoIds||[]).slice():[];
+  $('#form').addEventListener('click',e=>{
+    const p=e.target.closest('[data-pick]');if(p){const c=p.dataset.pick;fCats.has(c)?fCats.delete(c):fCats.add(c);p.setAttribute('aria-pressed',fCats.has(c));if(fCats.size)$('#catErr').hidden=true;return}
+    const x=e.target.closest('[data-rm]');if(x){fPhotos.splice(+x.dataset.rm,1);return drawPhotos()}
+    const m=e.target.closest('[data-front]');if(m){const [it]=fPhotos.splice(+m.dataset.front,1);fPhotos.unshift(it);drawPhotos()}
+  });
+  $('#form').onsubmit=async e=>{
+    e.preventDefault();const title=$('#f-title').value.trim();
+    if(!title){$('#f-title').focus();toast('Bitte gib einen Titel ein.');return}
+    if(!fCats.size){$('#catErr').hidden=false;$('#catLbl').scrollIntoView({block:'center'});return}
+    const btns=[...document.querySelectorAll('#form [type=submit]')];btns.forEach(b=>b.disabled=true);toast('Wird gesichert …');
+    const lines=v=>v.split('\n').map(s=>s.trim()).filter(Boolean),p=parseInt($('#f-por').value,10),id=r?r.id:newId();
+    try{
+      for(const ph of fPhotos)if(ph.isNew||ph.id==='legacy'){ph.id=newId();await store.putPhoto(id,ph.id,ph.data)}
+      const keep=new Set(fPhotos.map(x=>x.id));
+      for(const o of orig)if(!keep.has(o))await store.delPhoto(id,o).catch(()=>{});
+      const nr={id,title,cats:CATS.filter(c=>fCats.has(c)),time:$('#f-time').value.trim(),portions:p>0?p:null,
+        ing:lines($('#f-ing').value),steps:lines($('#f-steps').value).map(s=>s.replace(/^\d+[.)]\s*/,'')),notes:$('#f-notes').value.trim(),
+        photoIds:fPhotos.map(x=>x.id),thumb:fPhotos[0]?await makeThumb(fPhotos[0].data):null,updated:Date.now()};
+      pcache.set(id+':'+nr.updated,fPhotos.map(x=>({id:x.id,data:x.data})));
+      const i=recipes.findIndex(x=>x.id===id);i<0?recipes.push(nr):recipes[i]=nr;
+      await store.put(nr);
+      cur=id;por=nr.portions;checked.clear();done.clear();view='detail';render();window.scrollTo(0,0);toast('Gesichert');
+    }catch(err){btns.forEach(b=>b.disabled=false);toast(err&&err.code==='quota_exceeded'?'Der Speicher ist voll – lösche ein paar Fotos.':'Speichern hat nicht geklappt. Versuch es noch einmal.')}
+  };
+  $('#cancel').onclick=()=>{view=r?'detail':'list';render();window.scrollTo(0,0)};
+  if(r)$('#del').onclick=async()=>{
+    if(!await ask(`„${r.title}“ wirklich löschen?`,'Löschen'))return;
+    try{await store.del(r);recipes=recipes.filter(x=>x.id!==r.id)}catch(e){toast('Löschen hat nicht geklappt.');return}
+    view='list';render();toast('Gelöscht');
+  };
+  if(r&&((r.photoIds||[]).length||r.photo)){$('#photoBox').insertAdjacentHTML('afterbegin','<span class="help">Fotos werden geladen …</span>');const ph=await loadPhotos(r);if(view==='edit'&&!fPhotos.length){fPhotos=ph.map(p=>({...p}));drawPhotos()}}
+}
+function drawPhotos(){
+  const box=$('#photoBox');if(!box)return;
+  box.innerHTML=fPhotos.map((p,i)=>`<div class="ph"><button type="button" class="ph" style="width:100%;height:100%" data-front="${i}" aria-label="Foto ${i+1} als Titelbild"><img src="${esc(p.data)}" alt=""></button>${i===0?'<span class="cover">Titelbild</span>':''}<button type="button" class="x" data-rm="${i}" aria-label="Foto entfernen">×</button></div>`).join('')+
+   (fPhotos.length<MAXPH?`<label class="ph add"><span>+</span>Foto<input type="file" id="file" accept="image/*" multiple hidden></label>`:'');
+  const fi=$('#file');if(fi)fi.onchange=async e=>{
+    const files=[...e.target.files].slice(0,MAXPH-fPhotos.length);
+    for(const f of files){try{fPhotos.push({id:newId(),data:await shrink(f),isNew:true})}catch(err){toast('Ein Bild ließ sich nicht öffnen.')}}
+    drawPhotos();
+  };
+}
+
+/* ---------- Backup ---------- */
+async function exportAll(){
+  toast('Backup wird erstellt …');
+  const out=[];for(const r of recipes){const {photo,...rest}=r;out.push({...rest,cats:catsOf(r),photos:(await loadPhotos(r)).map(p=>p.data)})}
+  const data=JSON.stringify({app:'kochbuch',version:2,exported:new Date().toISOString(),recipes:out});
+  const d=new Date(),name=`kochbuch-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  try{
+    if(mode==='cloud'){await downloads.save({filename:name,data});toast('Backup gespeichert');return}
+    const file=new File([data],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){if(e&&e.name!=='AbortError'&&e.code!=='declined')toast('Backup konnte nicht gespeichert werden.')}
+}
+async function importFile(file){
+  let list;try{const j=JSON.parse(await file.text());list=j.recipes;if(!Array.isArray(list))throw 0}catch(e){toast('Das ist keine Kochbuch-Sicherung.');return}
+  if(!await ask(`${list.length} ${list.length===1?'Rezept':'Rezepte'} aus der Sicherung übernehmen? Rezepte, die es schon gibt, werden aktualisiert.`,'Übernehmen'))return;
+  let ok=0;toast('Wird übernommen …');
+  for(const x of list){
+    try{
+      const id=typeof x.id==='string'&&/^[\w-]{1,60}$/.test(x.id)?x.id:newId(),ids=[];
+      for(const d of (Array.isArray(x.photos)?x.photos:[]).slice(0,MAXPH))if(typeof d==='string'&&d.startsWith('data:image/')){const pid=newId();await store.putPhoto(id,pid,d);ids.push(pid)}
+      const old=recipes.find(r=>r.id===id);if(old)for(const p of old.photoIds||[])await store.delPhoto(id,p).catch(()=>{});
+      const s=v=>typeof v==='string'?v:'',arr=v=>Array.isArray(v)?v.filter(t=>typeof t==='string'):[];
+      const nr={id,title:s(x.title)||'Ohne Titel',cats:catsOf(x),time:s(x.time),portions:+x.portions>0?+x.portions:null,ing:arr(x.ing),steps:arr(x.steps),notes:s(x.notes),
+        photoIds:ids,thumb:typeof x.thumb==='string'&&x.thumb.startsWith('data:image/')?x.thumb:null,updated:Date.now()};
+      const i=recipes.findIndex(r=>r.id===id);i<0?recipes.push(nr):recipes[i]=nr;
+      await store.put(nr);ok++;
+    }catch(e){}
+  }
+  render();toast(`${ok} ${ok===1?'Rezept':'Rezepte'} übernommen`);
+}
+
+/* ---------- Kleinkram ---------- */
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400)}
+function ask(text,yes){return new Promise(res=>{$('#dlgText').textContent=text;$('#dlgYes').textContent=yes;$('#dlg').hidden=false;$('#dlgYes').focus();
+  const end=v=>{$('#dlg').hidden=true;res(v)};$('#dlgYes').onclick=()=>end(true);$('#dlgNo').onclick=()=>end(false)})}
+function releaseWake(){if(wake){wake.release().catch(()=>{});wake=null}}
+function openRecipe(id){const r=recipes.find(x=>x.id===id);if(!r)return;listY=window.scrollY;cur=id;por=r.portions||null;checked.clear();done.clear();view='detail';render();window.scrollTo(0,0)}
+
+app.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;const b=$('#results');if(b)b.innerHTML=results()}});
+app.addEventListener('change',e=>{if(e.target.id==='import'&&e.target.files[0]){importFile(e.target.files[0]);e.target.value=''}});
+app.addEventListener('click',async e=>{
+  if(view==='edit')return;
+  const t=e.target.closest('button,li[data-step]');if(!t)return;
+  if(t.dataset.id)return openRecipe(t.dataset.id);
+  if(t.dataset.cat!==undefined){filter=filter===t.dataset.cat?'':t.dataset.cat;return render()}
+  if(t.dataset.ing!==undefined){const i=+t.dataset.ing;checked.has(i)?checked.delete(i):checked.add(i);return t.classList.toggle('done')}
+  if(t.dataset.step!==undefined){const i=+t.dataset.step;done.has(i)?done.delete(i):done.add(i);return t.classList.toggle('done')}
+  if(t.dataset.dot!==undefined){const g=$('#gal');return g&&g.scrollTo({left:g.clientWidth*+t.dataset.dot,behavior:'smooth'})}
+  const r=recipes.find(x=>x.id===cur);
+  switch(t.id){
+    case 'back':view='list';render();window.scrollTo(0,listY);break;
+    case 'edit':renderEdit(r);break;
+    case 'minus':if(por>1){por--;render()}break;
+    case 'plus':if(por<99){por++;render()}break;
+    case 'export':exportAll();break;
+    case 'wake':
+      if(wake){releaseWake();render();break}
+      try{wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null});render();toast('Bildschirm bleibt an')}
+      catch(err){toast('Das klappt hier leider nicht.')}
+      break;
+  }
+});
+document.addEventListener('keydown',e=>{const g=$('#gal');if(!g||view!=='detail'||e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight')g.scrollBy({left:g.clientWidth,behavior:'smooth'});if(e.key==='ArrowLeft')g.scrollBy({left:-g.clientWidth,behavior:'smooth'})});
+$('#add').onclick=()=>renderEdit(null);
+init();
+}
+</script>
+</body>
+</html>
