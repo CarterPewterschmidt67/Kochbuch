@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kochbuch">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f5f9f4">
+<meta name="theme-color" content="#f8f3ea">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
 <title>Kochbuch</title>
@@ -16,16 +16,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-/* VOICE: freundlich, hell, aufgeräumt – eine sonnige Küche am Morgen
-   IDEA: ein Kräuterbeet-Karteikasten: Rezeptkarten mit farbigen Reitern je Kategorie
-   PICTURE: die Rezeptliste selbst, jede Karte mit Titelfoto oder Kachel in der Farbe ihrer Kategorie
-   COLOUR and TYPE: helles Salbeiweiß, Salbeigrün als Akzent, Pastellreiter; Nunito (rund, warm)
+/* VOICE: weich, warm, ruhig – ein Küchentisch aus Holz mit Leinentuch
+   IDEA: Rezeptkarten auf cremefarbenem Papier, Akzente in Mokka
+   PICTURE: die Rezeptliste selbst, jede Karte mit Titelfoto oder pastellfarbener Kachel ihrer Kategorie
+   COLOUR and TYPE: Creme, Leinen, Mokka als einziger Akzent, gedeckte Pastelltöne für Kategorien; Nunito
    LAYOUT: eine Spalte bis 680px, große Tippflächen, Plus-Knopf in Daumennähe */
-:root{color-scheme:light dark;
---bg:light-dark(#f5f9f4,#121814);--card:light-dark(#ffffff,#1b231d);--line:light-dark(#e0e9df,#2a352d);
---ink:light-dark(#26352c,#e9f1eb);--mute:light-dark(#6b7b70,#9caea1);
---acc:light-dark(#4f9a67,#7cc493);--accDeep:light-dark(#2f6f45,#a6dcb7);--soft:light-dark(#e1f1e5,#1f3627)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f8f3ea;--card:#fffcf6;--line:#ebe1d2;--ink:#3a302a;--mute:#8a7b6e;
+--acc:#8c6c52;--accDeep:#6a4f3b;--soft:#f1e7da}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,ui-rounded,system-ui,-apple-system,sans-serif;overflow-x:clip;
@@ -79,7 +76,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .por span{padding:0 10px;font-weight:700;font-variant-numeric:tabular-nums}
 .ing{list-style:none;margin:0;padding:0}
 .ing li button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;min-height:46px}
-.ing .q{flex:none;min-width:4.6em;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accDeep)}
+.ing .q{flex:0 0 7.2em;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accDeep);overflow-wrap:anywhere}
+.ing .n{flex:1}
 .ing .done,.ing .done .q{color:var(--mute);text-decoration:line-through}
 .ing .sub{font-weight:800;padding:18px 0 4px;color:var(--mute);font-size:15px}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -92,7 +90,7 @@ form .lbl small{color:var(--mute);font-weight:600}
 form input:not([type=file]),form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px}
 form textarea{min-height:140px;resize:vertical;line-height:1.5}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
-.err{color:#c2412f;font-size:14px;font-weight:700;margin:8px 0 0}
+.err{color:#b3473a;font-size:14px;font-weight:700;margin:8px 0 0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--soft)}
@@ -102,8 +100,19 @@ form textarea{min-height:140px;resize:vertical;line-height:1.5}
 .ph.add{display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--acc) 50%,var(--line));background:none;color:var(--accDeep);font-weight:800;cursor:pointer;text-align:center;font-size:14px}
 .ph.add span{font-size:28px;display:block;line-height:1}
 .help{color:var(--mute);font-size:14px;margin:8px 0 0}
+.ingEd{display:grid;gap:8px}
+.ir{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 34px 34px;gap:6px;align-items:center}
+.ir.head{grid-template-columns:minmax(0,1fr) 34px 34px}
+.ir.head input{font-weight:800;background:var(--soft)!important}
+form .ir input{padding:11px 12px}
+.ir .mini{width:34px;height:40px;border:0;background:none;color:var(--mute);font-size:19px;border-radius:10px}
+.ir .mini:hover{background:var(--soft)}
+.ir .mini[disabled]{visibility:hidden}
+.edrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.edrow .btn{min-height:42px;padding:9px 14px;font-size:15px}
+.colh{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 74px;gap:6px;font-size:13px;color:var(--mute);font-weight:700;padding:0 4px}
 .actions{display:flex;gap:10px;justify-content:space-between;margin-top:30px;flex-wrap:wrap}
-.dlg{position:fixed;inset:0;background:rgb(20 30 24/.35);display:grid;place-items:center;padding:20px;z-index:9}
+.dlg{position:fixed;inset:0;background:rgb(58 48 42/.35);display:grid;place-items:center;padding:20px;z-index:9}
 .box{background:var(--card);border-radius:22px;padding:22px;max-width:340px;width:100%}
 .box p{margin:0 0 18px;font-weight:600}
 .box div{display:flex;gap:10px;justify-content:flex-end}
@@ -126,13 +135,13 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const coll=new Intl.Collator('de').compare;
 const CATS=['Frühstück','Hauptgerichte','Vorspeisen','Salate','Beilagen','Snacks','Saucen','Süß/Dessert','Getränke','Backen','Gutzle'];
-const HUES=['#d39a1c','#4f9a67','#3f8fbf','#5aa64a','#8b7a3e','#c4874a','#c0564b','#d0628a','#3aa3a0','#b0743a','#8a6cc4'];
+const HUES=['#c08a2c','#8a7a4e','#6f8f63','#5e9670','#a07a52','#b5836a','#b0644f','#b8697e','#5f8ea3','#a77442','#8a72a8'];
 const catHue=c=>HUES[Math.max(0,CATS.indexOf(c))];
 const catsOf=r=>Array.isArray(r.cats)?r.cats.filter(c=>CATS.includes(c)):(CATS.includes(r.cat)?[r.cat]:[]);
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const MAXPH=8;
 let store=null,mode='',ready=false,recipes=[],view='list',cur=null,por=null,checked=new Set(),done=new Set(),filter='',query='',wake=null,loadNote='',listY=0;
-let fCats=new Set(),fPhotos=[],downloads=null;const pcache=new Map();
+let fCats=new Set(),fPhotos=[],fIng=[],downloads=null;const pcache=new Map();
 
 /* ---------- Speicher: Claude-Konto (online) oder dieses Gerät (offline) ---------- */
 function cloudStore(db,uid){
@@ -195,11 +204,20 @@ function fmt(x){
   const w=Math.floor(q);return (w?w:'')+{0:'',.25:'¼',.5:'½',.75:'¾'}[q-w];
 }
 const RX=/^(\d+[.,]\d+|\d+\s*\/\s*\d+|\d+|[½¼¾⅓⅔])(?:\s*[-–]\s*(\d+[.,]\d+|\d+))?(.*)$/;
-function split(line,f){
-  const m=line.match(RX);if(!m)return {q:'',rest:line};
-  if(f===1)return {q:(m[1]+(m[2]?'–'+m[2]:'')).trim(),rest:m[3].trim()};
-  return {q:fmt(num(m[1])*f)+(m[2]?'–'+fmt(num(m[2])*f):''),rest:m[3].trim()};
+function scaleQ(q,f){
+  if(f===1)return q;const m=q.match(RX);if(!m)return q;
+  return fmt(num(m[1])*f)+(m[2]?'–'+fmt(num(m[2])*f):'')+m[3];
 }
+
+/* ---------- Zutaten: Menge und Zutat getrennt ---------- */
+const UNIT='(?:kg|mg|g|ml|cl|dl|l|EL|TL|Msp\\.?|Prisen?|Pck\\.?|Päckchen|Packungen?|Pkg\\.?|Bund|Dosen?|Becher|Tassen?|Gläser|Glas|Stück|Stk\\.?|Scheiben?|Zehen?|Kellen?|Handvoll|Spritzer|Schuss|Zweige?|Blätter|Blatt|Würfel|Liter|Gramm|cm)';
+const LEG=new RegExp('^((?:\\d+[.,]\\d+|\\d+\\s*/\\s*\\d+|\\d+|[½¼¾⅓⅔])(?:\\s*[-–]\\s*(?:\\d+[.,]\\d+|\\d+))?)\\s*(?:('+UNIT+')(?=\\s|$))?\\s*(.*)$','i');
+function fromLine(line){
+  line=String(line).trim();if(/:$/.test(line))return {h:line.slice(0,-1).trim()};
+  const m=line.match(LEG);if(!m)return {q:'',n:line};
+  return {q:(m[1].replace(/\s*-\s*/,'–')+(m[2]?' '+m[2]:'')).trim(),n:m[3].trim()};
+}
+const ingOf=r=>(Array.isArray(r.ing)?r.ing:[]).map(x=>typeof x==='string'?fromLine(x):x&&typeof x==='object'?(x.h!=null?{h:String(x.h)}:{q:String(x.q??''),n:String(x.n??'')}):null).filter(x=>x&&(x.h||x.q||x.n));
 
 /* ---------- Fotos ---------- */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
@@ -222,7 +240,7 @@ const cover=r=>r.thumb||r.photo;
 const thumb=r=>cover(r)?`<img class="thumb" src="${esc(cover(r))}" alt="">`:`<span class="thumb" style="--h:${catHue(catsOf(r)[0])}" aria-hidden="true">${esc((r.title||'?').trim().charAt(0).toUpperCase())}</span>`;
 function filtered(){
   const q=query.toLowerCase().trim();
-  return recipes.filter(r=>(!filter||catsOf(r).includes(filter))&&(!q||[r.title,...catsOf(r),...(r.ing||[])].join(' ').toLowerCase().includes(q))).sort((a,b)=>coll(a.title,b.title));
+  return recipes.filter(r=>(!filter||catsOf(r).includes(filter))&&(!q||[r.title,...catsOf(r),...ingOf(r).map(i=>i.h||i.n)].join(' ').toLowerCase().includes(q))).sort((a,b)=>coll(a.title,b.title));
 }
 function results(){
   const list=filtered();
@@ -258,10 +276,8 @@ function renderDetail(r){
   $('#add').hidden=true;
   const f=por&&r.portions?por/r.portions:1,cats=catsOf(r);
   const key=r.id+':'+(r.updated||0),ph=pcache.get(key);
-  const ing=(r.ing||[]).map((l,i)=>{
-    if(/:$/.test(l))return `<li class="sub">${esc(l.slice(0,-1))}</li>`;
-    const s=split(l,f);return `<li><button data-ing="${i}" class="${checked.has(i)?'done':''}"><span class="q">${esc(s.q)}</span><span>${esc(s.rest)}</span></button></li>`;
-  }).join('');
+  const ing=ingOf(r).map((x,i)=>x.h!=null?`<li class="sub">${esc(x.h)}</li>`
+    :`<li><button data-ing="${i}" class="${checked.has(i)?'done':''}"><span class="q">${esc(scaleQ(x.q,f))}</span><span class="n">${esc(x.n)}</span></button></li>`).join('');
   app.innerHTML=`<div class="view">
    <div class="top"><button class="ghost" id="back">‹ Rezepte</button><button class="ghost" id="edit">Bearbeiten</button></div>
    <div class="gal-wrap" id="galBox">${ph?gallery(ph):cover(r)?gallery([{data:cover(r)}]):''}</div>
@@ -285,7 +301,7 @@ function bindGallery(){
 /* ---------- Bearbeiten ---------- */
 async function renderEdit(r){
   view='edit';$('#add').hidden=true;releaseWake();
-  fCats=new Set(r?catsOf(r):(filter?[filter]:[]));fPhotos=[];
+  fCats=new Set(r?catsOf(r):(filter?[filter]:[]));fPhotos=[];fIng=r?ingOf(r).map(x=>({...x})):[];if(!fIng.length)fIng=[{q:'',n:''}];
   app.innerHTML=`<form class="view" id="form" novalidate>
    <div class="top"><button type="button" class="ghost" id="cancel">Abbrechen</button><button class="ghost" type="submit">Sichern</button></div>
    <h1>${r?'Rezept bearbeiten':'Neues Rezept'}</h1>
@@ -297,17 +313,30 @@ async function renderEdit(r){
    <div><label class="lbl" for="f-time">Zeit</label><input id="f-time" value="${esc(r?.time)}" placeholder="45 Min."></div></div>
    <span class="lbl">Fotos <small>– bis zu ${MAXPH}</small></span><div class="photos" id="photoBox"></div>
    <p class="help">Das erste Foto ist das Titelbild. Tippe ein anderes Foto an, um es nach vorne zu holen.</p>
-   <label class="lbl" for="f-ing">Zutaten <small>– eine pro Zeile, Menge vorne</small></label><textarea id="f-ing" placeholder="250 g Mehl&#10;3 Eier&#10;Für den Guss:&#10;100 g Puderzucker">${esc((r?.ing||[]).join('\n'))}</textarea>
+   <span class="lbl">Zutaten <small>– Menge und Zutat getrennt</small></span>
+   <div class="colh" aria-hidden="true"><span>Menge</span><span>Zutat</span></div>
+   <div class="ingEd" id="ingBox"></div>
+   <div class="edrow"><button type="button" class="btn soft" id="addIng">+ Zutat</button><button type="button" class="btn line" id="addHead">+ Zwischenüberschrift</button></div>
    <label class="lbl" for="f-steps">Zubereitung <small>– ein Schritt pro Zeile</small></label><textarea id="f-steps" placeholder="Ofen auf 180 °C vorheizen.&#10;Butter und Zucker cremig rühren.">${esc((r?.steps||[]).join('\n'))}</textarea>
    <label class="lbl" for="f-notes">Notizen</label><textarea id="f-notes" style="min-height:90px">${esc(r?.notes)}</textarea>
    <div class="actions">${r?'<button type="button" class="btn line" id="del">Löschen</button>':'<span></span>'}<button class="btn" type="submit">Sichern</button></div>
   </form>`;
-  window.scrollTo(0,0);drawPhotos();
+  window.scrollTo(0,0);drawPhotos();drawIng();
   const orig=r?(r.photoIds||[]).slice():[];
   $('#form').addEventListener('click',e=>{
     const p=e.target.closest('[data-pick]');if(p){const c=p.dataset.pick;fCats.has(c)?fCats.delete(c):fCats.add(c);p.setAttribute('aria-pressed',fCats.has(c));if(fCats.size)$('#catErr').hidden=true;return}
     const x=e.target.closest('[data-rm]');if(x){fPhotos.splice(+x.dataset.rm,1);return drawPhotos()}
-    const m=e.target.closest('[data-front]');if(m){const [it]=fPhotos.splice(+m.dataset.front,1);fPhotos.unshift(it);drawPhotos()}
+    const m=e.target.closest('[data-front]');if(m){const [it]=fPhotos.splice(+m.dataset.front,1);fPhotos.unshift(it);return drawPhotos()}
+    const ir=e.target.closest('[data-irm]');if(ir){fIng.splice(+ir.dataset.irm,1);if(!fIng.length)fIng.push({q:'',n:''});return drawIng()}
+    const iu=e.target.closest('[data-iup]');if(iu){const i=+iu.dataset.iup;[fIng[i-1],fIng[i]]=[fIng[i],fIng[i-1]];drawIng();return focusIng(i-1,iu.dataset.f)}
+    if(e.target.closest('#addIng')){fIng.push({q:'',n:''});drawIng();return focusIng(fIng.length-1,'q')}
+    if(e.target.closest('#addHead')){fIng.push({h:''});drawIng();return focusIng(fIng.length-1,'h')}
+  });
+  $('#form').addEventListener('input',e=>{const i=e.target.dataset.ii;if(i!==undefined&&fIng[+i])fIng[+i][e.target.dataset.f]=e.target.value});
+  $('#form').addEventListener('keydown',e=>{
+    const i=e.target.dataset.ii;if(i===undefined||e.key!=='Enter')return;e.preventDefault();
+    if(e.target.dataset.f==='q')return focusIng(+i,'n');
+    fIng.splice(+i+1,0,{q:'',n:''});drawIng();focusIng(+i+1,'q');
   });
   $('#form').onsubmit=async e=>{
     e.preventDefault();const title=$('#f-title').value.trim();
@@ -320,7 +349,7 @@ async function renderEdit(r){
       const keep=new Set(fPhotos.map(x=>x.id));
       for(const o of orig)if(!keep.has(o))await store.delPhoto(id,o).catch(()=>{});
       const nr={id,title,cats:CATS.filter(c=>fCats.has(c)),time:$('#f-time').value.trim(),portions:p>0?p:null,
-        ing:lines($('#f-ing').value),steps:lines($('#f-steps').value).map(s=>s.replace(/^\d+[.)]\s*/,'')),notes:$('#f-notes').value.trim(),
+        ing:fIng.map(x=>x.h!=null?{h:x.h.trim()}:{q:x.q.trim(),n:x.n.trim()}).filter(x=>x.h||x.q||x.n),steps:lines($('#f-steps').value).map(s=>s.replace(/^\d+[.)]\s*/,'')),notes:$('#f-notes').value.trim(),
         photoIds:fPhotos.map(x=>x.id),thumb:fPhotos[0]?await makeThumb(fPhotos[0].data):null,updated:Date.now()};
       pcache.set(id+':'+nr.updated,fPhotos.map(x=>({id:x.id,data:x.data})));
       const i=recipes.findIndex(x=>x.id===id);i<0?recipes.push(nr):recipes[i]=nr;
@@ -336,6 +365,16 @@ async function renderEdit(r){
   };
   if(r&&((r.photoIds||[]).length||r.photo)){$('#photoBox').insertAdjacentHTML('afterbegin','<span class="help">Fotos werden geladen …</span>');const ph=await loadPhotos(r);if(view==='edit'&&!fPhotos.length){fPhotos=ph.map(p=>({...p}));drawPhotos()}}
 }
+function drawIng(){
+  const box=$('#ingBox');if(!box)return;
+  box.innerHTML=fIng.map((x,i)=>{
+    const tools=`<button type="button" class="mini" data-iup="${i}" data-f="${x.h!=null?'h':'n'}" aria-label="Nach oben" ${i?'':'disabled'}>↑</button><button type="button" class="mini" data-irm="${i}" aria-label="Entfernen">×</button>`;
+    return x.h!=null
+      ?`<div class="ir head"><input data-ii="${i}" data-f="h" value="${esc(x.h)}" placeholder="Zwischenüberschrift, z. B. Für den Guss" aria-label="Zwischenüberschrift" enterkeyhint="next">${tools}</div>`
+      :`<div class="ir"><input data-ii="${i}" data-f="q" value="${esc(x.q)}" placeholder="Menge" aria-label="Menge" enterkeyhint="next" autocapitalize="off"><input data-ii="${i}" data-f="n" value="${esc(x.n)}" placeholder="Zutat" aria-label="Zutat" enterkeyhint="next">${tools}</div>`;
+  }).join('');
+}
+function focusIng(i,f){const el=document.querySelector(`[data-ii="${i}"][data-f="${f}"]`)||document.querySelector(`[data-ii="${i}"]`);if(el)el.focus()}
 function drawPhotos(){
   const box=$('#photoBox');if(!box)return;
   box.innerHTML=fPhotos.map((p,i)=>`<div class="ph"><button type="button" class="ph" style="width:100%;height:100%" data-front="${i}" aria-label="Foto ${i+1} als Titelbild"><img src="${esc(p.data)}" alt=""></button>${i===0?'<span class="cover">Titelbild</span>':''}<button type="button" class="x" data-rm="${i}" aria-label="Foto entfernen">×</button></div>`).join('')+
@@ -350,8 +389,8 @@ function drawPhotos(){
 /* ---------- Backup ---------- */
 async function exportAll(){
   toast('Backup wird erstellt …');
-  const out=[];for(const r of recipes){const {photo,...rest}=r;out.push({...rest,cats:catsOf(r),photos:(await loadPhotos(r)).map(p=>p.data)})}
-  const data=JSON.stringify({app:'kochbuch',version:2,exported:new Date().toISOString(),recipes:out});
+  const out=[];for(const r of recipes){const {photo,...rest}=r;out.push({...rest,cats:catsOf(r),ing:ingOf(r),photos:(await loadPhotos(r)).map(p=>p.data)})}
+  const data=JSON.stringify({app:'kochbuch',version:3,exported:new Date().toISOString(),recipes:out});
   const d=new Date(),name=`kochbuch-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   try{
     if(mode==='cloud'){await downloads.save({filename:name,data});toast('Backup gespeichert');return}
@@ -370,7 +409,7 @@ async function importFile(file){
       for(const d of (Array.isArray(x.photos)?x.photos:[]).slice(0,MAXPH))if(typeof d==='string'&&d.startsWith('data:image/')){const pid=newId();await store.putPhoto(id,pid,d);ids.push(pid)}
       const old=recipes.find(r=>r.id===id);if(old)for(const p of old.photoIds||[])await store.delPhoto(id,p).catch(()=>{});
       const s=v=>typeof v==='string'?v:'',arr=v=>Array.isArray(v)?v.filter(t=>typeof t==='string'):[];
-      const nr={id,title:s(x.title)||'Ohne Titel',cats:catsOf(x),time:s(x.time),portions:+x.portions>0?+x.portions:null,ing:arr(x.ing),steps:arr(x.steps),notes:s(x.notes),
+      const nr={id,title:s(x.title)||'Ohne Titel',cats:catsOf(x),time:s(x.time),portions:+x.portions>0?+x.portions:null,ing:ingOf(x),steps:arr(x.steps),notes:s(x.notes),
         photoIds:ids,thumb:typeof x.thumb==='string'&&x.thumb.startsWith('data:image/')?x.thumb:null,updated:Date.now()};
       const i=recipes.findIndex(r=>r.id===id);i<0?recipes.push(nr):recipes[i]=nr;
       await store.put(nr);ok++;
